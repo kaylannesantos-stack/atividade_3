@@ -2,48 +2,70 @@ import './styles.css'
 
 
 export default function SobreApiPage(){
-    <div>
-        <h1>Sobre APIs</h1>
-        <nav>
-            <ul>
-                <li><a href="#como">Como funciona</a></li>
-                <li><a href="#verbos">Os 4 verbos</a></li>
-                <li><a href="#status">Códigos de Status</a></li>
-                <li><a href="#exemplos">Exemplos reais</a></li>
-            </ul>
-        </nav>
+    return (
+        <section className="about-page">
+            <header className="about-hero">
+                <span>Guia essencial</span>
+                <h1>Entenda como as APIs funcionam</h1>
+                <p>Conheça o fluxo de comunicação que conecta aplicativos, serviços e dados.</p>
+            </header>
 
-        <h2 id="como">Como funciona</h2>
-        <p>Como funciona na prática (Ciclo Request / Response) Quase toda comunicação na web acontece através do protocolo HTTP/HTTPS em dois passos:
-        </p>
-        <p> 1 - Requisição (Request): O seu site envia um pedido para um endereço específico (chamado de Endpoint, que parece uma URL comum, ex: https://api.exemplo.com/usuarios).</p>
-        <p>2 - Resposta (Response): O servidor processa o pedido e devolve os dados (geralmente em formato JSON, que é leve e fácil de ler tanto por humanos quanto por máquinas) junto com um código de status.</p>
+            <div className="about-layout">
+                <nav className="about-nav" aria-label="Seções sobre APIs">
+                    <a href="#como"><span>01</span> Como funciona</a>
+                    <a href="#verbos"><span>02</span> Métodos HTTP</a>
+                    <a href="#status"><span>03</span> Status de resposta</a>
+                    <a href="#exemplos"><span>04</span> Exemplos reais</a>
+                </nav>
 
-        <h2 id="verbos">Os 4 verbos</h2>
-        <p>Os 4 verbos principais (Métodos HTTP) Se você for criar uma seção sobre "Como interagimos com uma API", vale destacar os métodos mais comuns:
-        </p>
-        <p>- GET: Buscar ou ler dados (ex: carregar a lista de produtos de uma loja).</p>
-        <p>  - POST: Criar ou enviar novos dados (ex: cadastrar um novo usuário em um formulário).</p>
-        <p>- PUT / PATCH: Atualizar dados existentes (ex: editar a foto de perfil).</p>
-        <p>- DELETE: Apagar dados (ex: remover um item do carrinho).</p>
+                <div className="about-content">
+                    <article id="como">
+                        <span className="section-number">01</span>
+                        <h2>Como funciona</h2>
+                        <p>Uma API é uma ponte que permite que sistemas diferentes troquem informações de forma padronizada.</p>
+                        <div className="flow-box">
+                            <div><small>REQUISIÇÃO</small><strong>Cliente → API</strong></div>
+                            <span>→</span>
+                            <div><small>RESPOSTA</small><strong>API → Cliente</strong></div>
+                        </div>
+                        <p>O cliente envia uma requisição HTTP a um endpoint. O servidor processa o pedido e devolve dados, normalmente em JSON, junto com um código de status.</p>
+                    </article>
 
-        <h2 id="status">Códigos de Status</h2>
-        <p>Códigos de Status mais comuns. Toda resposta vem acompanhada de um número de 3 dígitos que diz se deu tudo certo ou o que falhou:</p>
-        <p>200 (OK): Tudo certo, aqui estão os dados.</p>
-        <p>201 (Created): Novo recurso criado com sucesso (comum após um POST).</p>
-        <p>400 (Bad Request): Você enviou algo errado na requisição.</p>
-        <p>401 / 403 (Unauthorized / Forbidden): Falta permissão ou chave de acesso (API Key).</p>
-        <p>404 (Not Found): O endereço ou dado pedido não existe.</p>
-        <p>500 (Internal Server Error): O problema é no servidor, não no seu pedido.</p>
+                    <article id="verbos">
+                        <span className="section-number">02</span>
+                        <h2>Métodos HTTP</h2>
+                        <div className="method-grid">
+                            <div><strong>GET</strong><p>Buscar ou ler dados</p></div>
+                            <div><strong>POST</strong><p>Criar novos dados</p></div>
+                            <div><strong>PUT</strong><p>Atualizar registros</p></div>
+                            <div><strong>DELETE</strong><p>Remover registros</p></div>
+                        </div>
+                    </article>
 
-        <h2 id="exemplos">Exemplos reais</h2>
-        <p>Exemplos reais para colocar no seu site. Mostrar onde as APIs estão no dia a dia ajuda qualquer visitante a entender o conceito na hora:</p>
-        <p>Login social: Entrar em um site usando "Continuar com o Google" ou "GitHub".</p>
-        <p>Pagamentos: Pagar com PIX ou cartão no checkout de uma loja (o site usa a API do Mercado Pago, Stripe, etc.).</p>
-        <p>Mapas e Clima: Um app de delivery mostrando o motoboy no mapa (API do Google Maps) ou a previsão do tempo na tela inicial.</p>
-        <p>CEP: Digitar o CEP em um cadastro e o endereço preencher sozinho (como a API gratuita ViaCEP).</p>
+                    <article id="status">
+                        <span className="section-number">03</span>
+                        <h2>Códigos de status</h2>
+                        <div className="status-list">
+                            <div><strong className="status-ok">200</strong><p><b>OK</b> — a requisição foi concluída.</p></div>
+                            <div><strong className="status-created">201</strong><p><b>Created</b> — um novo recurso foi criado.</p></div>
+                            <div><strong className="status-warning">400</strong><p><b>Bad Request</b> — dados enviados são inválidos.</p></div>
+                            <div><strong className="status-warning">404</strong><p><b>Not Found</b> — o recurso não existe.</p></div>
+                            <div><strong className="status-error">500</strong><p><b>Server Error</b> — houve uma falha no servidor.</p></div>
+                        </div>
+                    </article>
 
-
-
-    </div>
+                    <article id="exemplos">
+                        <span className="section-number">04</span>
+                        <h2>Exemplos reais</h2>
+                        <div className="example-grid">
+                            <div><b>Social</b><p>Login com Google ou GitHub.</p></div>
+                            <div><b>Pagamentos</b><p>PIX e cartão em lojas online.</p></div>
+                            <div><b>Mapas</b><p>Localização e previsão do tempo.</p></div>
+                            <div><b>CEP</b><p>Preenchimento automático de endereço.</p></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    )
 }

@@ -1,11 +1,27 @@
-import axios from "axios";
+const baseURL = 'http://localhost:3000'
 
-const api = axios.create({
-    baseURL: 'http://localhost:3000',
+async function request(path, options = {}) {
+    const response = await fetch(`${baseURL}${path}`, {
+        ...options,
+        headers: {
+            'Content-Type': 'application/json',
+            ...options.headers,
+        },
+    })
 
-    //limite de 5 segundos para obter resposta da API.
-    //caso n obtenha os dados, ira parar a solicitaçao.
-    timeout: 5000
-})
+    if (!response.ok) {
+        throw new Error(`Falha na requisição (${response.status})`)
+    }
+
+    return { data: await response.json() }
+}
+
+const api = {
+    get: (path) => request(path),
+    post: (path, data) => request(path, {
+        method: 'POST',
+        body: JSON.stringify(data),
+    }),
+}
 
 export default api

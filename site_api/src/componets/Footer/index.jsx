@@ -6,9 +6,14 @@ export default function Footer() {
   const anoAtual = new Date().getFullYear()
 
   return (
-    <footer>
-      <p>&copy; { anoAtual } Todos os direitos reservados.</p>
-      <p>Curiosidades - Bahia</p>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div>
+          <div className="footer-brand">API Hub</div>
+          <p>Conhecimento e organização para construir integrações melhores.</p>
+        </div>
+        <p>&copy; {anoAtual} API Hub. Todos os direitos reservados.</p>
+      </div>
     </footer>
   )
 }

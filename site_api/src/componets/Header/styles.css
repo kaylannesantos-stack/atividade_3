@@ -1,0 +1,151 @@
+.site-header {
+    height: 82px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #edf1f7;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(12px);
+}
+
+.header-inner {
+    width: min(1180px, calc(100% - 48px));
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.brand strong {
+    color: var(--blue);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(145deg, var(--blue-2), var(--blue));
+    box-shadow: 0 8px 18px rgba(33, 92, 255, 0.22);
+}
+
+.brand-mark svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    color: #59677c;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 650;
+    transition: color .2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--blue);
+}
+
+.main-nav .nav-cta {
+    color: white;
+    background: var(--blue);
+    border-radius: 8px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 20px rgba(33, 92, 255, 0.17);
+}
+
+.main-nav .nav-cta:hover {
+    color: white;
+    background: #174be5;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--soft);
+    padding: 10px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 4px 0;
+    background: var(--navy);
+    border-radius: 2px;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        height: 72px;
+    }
+
+    .header-inner {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(18, 38, 72, .13);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 12px 14px;
+        border-radius: 8px;
+    }
+
+    .main-nav .nav-cta {
+        text-align: center;
+        margin-top: 5px;
+    }
+}
